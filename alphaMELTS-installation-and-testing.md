@@ -1,5 +1,5 @@
 # alphaMELTS for MATLAB
-## Installing on Windows
+## Installing on macOS
 **SYSTEM REQUIREMENTS**
 
 alphaMELTS for MATLAB is currently developed using R2023b for Apple Silicon and R2021b for other platforms but older and newer versions should work also. It is helpful to have alphaMELTS 2 (and easyMelts) installed for the same version i.e. Mac, Linux, or native Windows. On *Windows* we try to support Windows 10 and 11. Other Windows versions are not supported.
@@ -27,7 +27,7 @@ Test your installation by running the [tutorial.m](https://github.com/magmasourc
 
 ***
 
-## Installing on macOS
+## Installing on Windows
 **SYSTEM REQUIREMENTS**
 
 alphaMELTS for MATLAB is currently developed using R2023b for Apple Silicon and R2021b for other platforms but older and newer versions should work also. It is helpful to have alphaMELTS 2 (and easyMelts) installed for the same version i.e. Mac, Linux, or native Windows. On *Mac* we try to support the three most recent macOS versions.
@@ -52,7 +52,7 @@ Go to Releases, download and expand the appropriate .zip file. This is the equiv
 
 When a new release becomes available, make sure to update Homebrew (`brew update`, then `brew upgrade`). Then simply download the new package and replace the old files.
 
-**RUNNING alphaMELTS for MATLAB (macOS)**
+**RUNNING alphaMELTS for MATLAB (Windows)**
 
 On *Mac*, you need to open MATLAB from the command line so that messages from the MELTS library are directed to the terminal command line. You can type something like `/Applications/MATLAB_R2021b.app/bin/matlab &` (substitute the MATLAB release that you have, if appropriate) or you can set up an alias so that you don't need to type the whole line each time.
 
@@ -62,7 +62,7 @@ Documentation strings within the MELTS...m files have been thoroughly populated 
 
 Test your installation by running the [tutorial.m](https://github.com/magmasource/alphaMELTS/blob/main/examples/mat/tutorial.m) file in the examples directory.
 
-## Installing on Linux
+## Installing on Linux (including WSL)
 **SYSTEM REQUIREMENTS**
 
 alphaMELTS for MATLAB is currently developed using R2023b for Apple Silicon and R2021b for other platforms but older and newer versions should work also. It is helpful to have alphaMELTS 2 (and easyMelts) installed for the same version i.e. Mac, Linux, or native Windows. On *Linux* we try to support the version of Ubuntu used by Google Cola's.
@@ -87,7 +87,7 @@ Go to Releases, download and expand the appropriate .zip file. This is the equiv
 
 When a new release becomes available, make sure to update Homebrew (`brew update`, then `brew upgrade`). Then simply download the new package and replace the old files.
 
-**RUNNING alphaMELTS for MATLAB (macOS)**
+**RUNNING alphaMELTS for MATLAB (Linux)**
 
 On *Mac*, you need to open MATLAB from the command line so that messages from the MELTS library are directed to the terminal command line. You can type something like `/Applications/MATLAB_R2021b.app/bin/matlab &` (substitute the MATLAB release that you have, if appropriate) or you can set up an alias so that you don't need to type the whole line each time.
 
