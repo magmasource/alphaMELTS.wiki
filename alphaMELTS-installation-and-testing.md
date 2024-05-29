@@ -1,5 +1,9 @@
-System requirements for alphaMELTS for MATLAB
-=============================================
+# MATLAB
+========
+
+## macOS
+
+#####  System requirements for alphaMELTS for MATLAB
 
 alphaMELTS for MATLAB is currently developed using R2023b for Apple Silicon and R2021b for other platforms but older and newer versions should work also. It is helpful to have alphaMELTS 2 (and easyMelts) installed for the same version i.e. Mac, Linux, or native Windows. On *Mac* we try to support the three most recent macOS versions.
 
