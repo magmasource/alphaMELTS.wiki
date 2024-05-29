@@ -1,9 +1,6 @@
-# MATLAB
-========
-
-## macOS
-
-#####  System requirements for alphaMELTS for MATLAB
+# alphaMELTS for MATLAB
+## Installing on macOS
+### System requirements
 
 alphaMELTS for MATLAB is currently developed using R2023b for Apple Silicon and R2021b for other platforms but older and newer versions should work also. It is helpful to have alphaMELTS 2 (and easyMelts) installed for the same version i.e. Mac, Linux, or native Windows. On *Mac* we try to support the three most recent macOS versions.
 
@@ -21,15 +18,13 @@ If you have an older version of MATLAB then you need to install the Intel versio
 
 This second command will put the files in `/usr/local`. You can have both versions installed on the same machine.
 
-Installing and updating alphaMELTS for MATLAB/Python
-====================================================
+### Installing and updating alphaMELTS for MATLAB
 
 Go to Releases, download and expand the appropriate .zip file.
 
 When a new release becomes available, make sure to update Homebrew (`brew update`, then `brew upgrade`). Then simply download the new package and replace the old files.
 
-Starting alphaMELTS for MATLAB
-==============================
+### Starting alphaMELTS for MATLAB
 
 On *Mac*, you need to open MATLAB from the command line so that messages from the MELTS library are directed to the terminal command line. You can type something like `/Applications/MATLAB_R2021b.app/bin/matlab &` (substitute the MATLAB release that you have, if appropriate) or you can set up an alias so that you don't need to type the whole line each time.
 
