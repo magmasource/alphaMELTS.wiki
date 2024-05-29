@@ -1,1 +1,0 @@
-* [MATLAB on MacOS](https://github.com/magmasource/alphaMELTS/wiki/alphaMELTS-for-MATLAB-installation-and-testing-%E2%80%90-macOS)
