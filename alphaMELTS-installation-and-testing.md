@@ -14,9 +14,11 @@ As of writing, the only requirement is that macOS is updated to Monterey or late
 
 Go to Releases, download and expand the appropriate .zip file. This is the equivalent of the 'package' folder that was previously available in the alphaMELTS2 repository on GitLab and the MAGMA Source GitList server.
 
-Install the alphaMELTS package by double-clicking 'install.command', or use `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in Terminal and type `./install.command`. It is easiest to take the default settings. 
+Install the alphaMELTS package by double-clicking 'install.command', or use `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in Terminal and type `./install.command`. It is easiest to take the default settings. If you install something like Anaconda after installing alphaMELTS it can break the alphaMELTS installation. Simply run install.command again to repair it.
 
 The 'install.command' script may print a message that you need to set the path variable, together with brief operating-system-specific instructions on how to do this. *Please do not skip this step!* Most reported problems in running alphaMELTS are because the user has not set the path.
+
+To update alphaMELTS when there is a newer version, simply download and replace the run-alphamelts.command script and alphamelts executable. Alternatively, replace the whole folder and rerun install.command.
 
 **RUNNING alphaMELTS for MATLAB (macOS)**
 
@@ -24,7 +26,9 @@ On *Mac*, you need to open MATLAB from the command line so that messages from th
 
 You need to make sure the 'MELTS_Matlab/package' folder (or whatever the folder is called on your system) is in the MATLAB path. There are various ways to do this, including right clicking on the folder and selecting 'Add to Path'. Alterntively, type `addpath('PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER')` substituting the correct path.
 
-Test your installation by running the [tutorial.m](https://github.com/magmasource/alphaMELTS/blob/main/examples/mat/tutorial.m) file in the examples directory.
+The first time you try to run alphaMELTS it may fail due to new security settings. Go to System Preferences -> Security & Privacy and select "Allow anyway".
+
+Test your installation by running the [tutorial](https://github.com/magmasource/alphaMELTS/blob/main/examples/app/README.md) using the files in the examples directory.
 
 ***
 
