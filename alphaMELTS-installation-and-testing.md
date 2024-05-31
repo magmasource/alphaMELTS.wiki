@@ -1,7 +1,7 @@
 # alphaMELTS (standalone app)
 **GENERAL INFORMATION**
 
-It is helpful to have easyMelts installed for the same version i.e. Mac, Linux, or native Windows. On *Mac* we try to support the three most recent macOS versions. On *Windows* we try to support Windows 10 and 11. On *Linux* we try to support the version of Ubuntu used by Google Colab and/or the Windows Subsystem for Linux (Ubuntu 22.04 LTS at the time of writing).
+It is helpful to have easyMelts installed for the same version i.e. Mac, Linux, or native Windows, as it can be used to create .melts input files that also work in alphaMELTS (and should have the correct line endings). On *Mac* we try to support the three most recent macOS versions. On *Windows* we try to support Windows 10 and 11. On *Linux* we try to support the version of Ubuntu used by Google Colab and/or the Windows Subsystem for Linux (Ubuntu 22.04 LTS at the time of writing).
 
 ***
 
@@ -10,84 +10,85 @@ It is helpful to have easyMelts installed for the same version i.e. Mac, Linux, 
 
 As of writing, the only requirement is that macOS is updated to Monterey or later. alphaMELTS works best with Perl installed, and the install script uses it, but Perl is installed by default on macOS. It is easiest to run scripts like install.command and run-alphamelts.command from the Terminal command line app (which can be found in '/Applications/Utilities') but double-clicking is also possible.
 
-**INSTALLING and UPDATING**
+**INSTALLING and UPDATING (macOS)**
 
 Go to Releases, download and expand the appropriate .zip file. This is the equivalent of the 'package' folder that was previously available in the alphaMELTS2 repository on GitLab and the MAGMA Source GitList server.
 
-Install the alphaMELTS package by double-clicking 'install.command', or use `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in Terminal and type `./install.command`. It is easiest to take the default settings. If you install something like Anaconda after installing alphaMELTS it can break the alphaMELTS installation. Simply run install.command again to repair it.
+Install the alphaMELTS package by double-clicking 'install.command', or use `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in Terminal and type `./install.command`. It is easiest to take the default settings. This will make the *links_folder* either '~/bin' if the folder exists due to a previous alphaMELTS installation or in '~/Documents/bin', which is a bit easier to locate in Finder ('~' is the user's home space).
 
-The 'install.command' script may print a message that you need to set the path variable, together with brief operating-system-specific instructions on how to do this. *Please do not skip this step!* Most reported problems in running alphaMELTS are because the user has not set the path.
+The 'install.command' script may print a message that you need to set the Path variable, together with brief operating-system-specific instructions on how to do this. *Please do not skip this step!* Most reported problems in running alphaMELTS are because the user has not set the Path. Note that it is the *links_folder* (likely to be '~/bin' or '~/Documents/bin') that needs to be added to the Path, not the downloaded folder.
+
+If you install something like Anaconda after installing alphaMELTS it can break the alphaMELTS installation. Simply run install.command again to repair it. Likewise, if you move the *download_folder* you will need to rerun install.command.
 
 To update alphaMELTS when there is a newer version, simply download and replace the run-alphamelts.command script and alphamelts executable. Alternatively, replace the whole folder and rerun install.command.
 
-**RUNNING alphaMELTS for MATLAB (macOS)**
+**RUNNING alphaMELTS (macOS)**
 
-On *Mac*, you need to open MATLAB from the command line so that messages from the MELTS library are directed to the terminal command line. You can type something like `/Applications/MATLAB_R2023b.app/bin/matlab &` (substitute the MATLAB release that you have, if appropriate) or you can set up an alias so that you don't need to type the whole line each time.
+The easiest way to use alphaMELTS is to open Terminal, navigate to where your input files are with `cd` and then type `run-alphamelts.command`, with or without command line switches. Note that there is no `./` at the start of this command. Alternatively, you can double-click the run-alphamelts.command file, but you need to make sure to click the script in the *links_folder* (likely to be '~/bin' or '~/Documents/bin') and not the one in the folder that you downloaded.
 
-You need to make sure the 'MELTS_Matlab/package' folder (or whatever the folder is called on your system) is in the MATLAB path. There are various ways to do this, including right clicking on the folder and selecting 'Add to Path'. Alterntively, type `addpath('PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER')` substituting the correct path.
+The first time you try to run alphaMELTS it may fail due to Mac security settings. If you see options like `Move to Trash` and `Cancel` then click Cancel. Go to System Preferences &rarr; Security & Privacy (depending on your macOS version you may need to select the General tab) Select `Allow anyway`, and then try again. The second time you will be asked whether to `Open` or not (either `Move to Trash` or `Cancel`), so pick `Open`.
 
-The first time you try to run alphaMELTS it may fail due to new security settings. Go to System Preferences -> Security & Privacy and select "Allow anyway".
-
-Test your installation by running the [tutorial](https://github.com/magmasource/alphaMELTS/blob/main/examples/app/README.md) using the files in the examples directory.
+Test your installation by typing `run-alphamelts.command -h` for an explanatory list of command line switches. Then run the [tutorial](https://github.com/magmasource/alphaMELTS/blob/main/examples/app/README.md) using the files in the examples directory. Note that the files have Windows line endings. You can set them to macOS line endings by typing `file-format.command More.melts` (substitute 'More.melts' for the other file names, as needed).
 
 ***
 
 ## Installing on Windows
 **SYSTEM REQUIREMENTS**
 
-The [Windows Subsystem for Linux](https://magmasource.caltech.edu/alphamelts/install2.php?os=wsl) is a good option for the standalone alphaMELTS app on Windows 10 and 11, as the Linux installation includes Perl etc. and setting the Path variable is easier. WSL does require admin access for initial set up but not for updating alphaMELTS. In which case follow the Installing on Linux part of the guide. Otherwise follow this guide for running natively on Windows.
+The [Windows Subsystem for Linux](https://magmasource.caltech.edu/alphamelts/install2.php?os=wsl) is a good option for the standalone alphaMELTS app on Windows 10 and 11, as the Linux installation includes Perl etc. and setting the Path variable is easier. WSL does require admin access for initial set up but not for updating alphaMELTS. In that case follow the Installing on Linux part of the guide. Otherwise follow this guide for running natively on Windows.
 
-It is possible to run the alphamelts_win64.exe file as is, but having [Perl](http://www.perl.org/get.html) installed unlocks many useful features for automating calculations and manipulating output. MATLAB contains a [small Perl installation](http://www.mathworks.com/help/matlab/ref/perl.html), or Perl can easily be installed via Anaconda. Otherwise, for users without admin access we recommend the portable version of [Strawberry Perl](http://strawberryperl.com/releases.html).
+It is possible to run the alphamelts_win64.exe file as is, but having [Perl](http://www.perl.org/get.html) installed unlocks many useful features for automating calculations and manipulating output. MATLAB contains a [small Perl installation](http://www.mathworks.com/help/matlab/ref/perl.html), or Perl can easily be installed via Anaconda. Otherwise, for users without admin access we recommend the portable version of [Strawberry Perl](http://strawberryperl.com/releases.html); simply unzip the file and, optionally, move the folder to a more convenient location on your hard disk (the alphaMELTS 'install.command' script will do the required set up later.
 
-**INSTALLING and UPDATING**
+It is recommended to install the Windows Terminal. Search for 'Windows Terminal' in the Microsoft Store. Selecting 'Command Prompt' from the drop down menu (the 'V' button) is the best way to run scripts like 'run-alphamelts.command'.
+
+**INSTALLING and UPDATING (Windows)**
 
 Go to Releases, download and expand the appropriate .zip file. This is the equivalent of the 'package' folder that was previously available in the alphaMELTS2 repository on GitLab and the MAGMA Source GitList server.
 
+To install the alphaMELTS package: right-click 'install2.command' to choose 'Open with...' and browse to the 'perl.exe' executable (e.g. strawberry_perl_folder\perl\bin\perl.exe, or 'C:\Program Files\MATLAB\R*release*\sys\perl\win32\bin\perl.exe’, or 'C:\Users\username\Anaconda3\Library\bin\perl.exe’). . It is easiest to take the default settings. This will make the *links_folder* in '~/Documents/bin'.
 
-On native Windows the user's PATH or 'Path' variable may also need to include 'MELTS_Matlab\package' (or whatever the folder is called), as that is where it will search for the C dynamic library of MELTS functions. This seems to vary with specific Windows updates and MATLAB version so we recommend you try running alphaMELTS for MATLAB first and only set the Path if needed. If you are sure that 'PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER' has been added to the MATLAB path but are getting library not found type errors then try:
+The 'install.command' script may print a message that you need to set the path variable, together with brief operating-system-specific instructions on how to do this. *Please do not skip this step!* Most reported problems in running alphaMELTS are because the user has not set the path. Note that it is the *links_folder* (likely to be '%USERPROFILE%\Documents\bin') that needs to be added to the Path, not the downloaded folder.
 
 * Open the Settings app and type 'env' in the search bar, located at the top in Windows 10 and to the left in Windows 11. Select 'Edit environment variables for your account'.
-* Select 'Path' then 'Edit...' from the upper box, which should be labeled 'User variables for *your_user_name*'. A new 'Edit environment variable' window should open. Select 'New' and then 'Browse...' to select the 'PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER'.
-* If there is no 'Path' variable for the *your_user_name* account then select 'New...' instead. Put 'Path' for the Variable name (without the quotes) and 'Browse Directory...' to set the Variable value to the 'PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER'.
+* Select 'Path' then 'Edit...' from the upper box, which should be labeled 'User variables for *your_user_name*'. A new 'Edit environment variable' window should open. Select 'New' and then 'Browse...' to select the *links_folder*.
+* If there is no 'Path' variable for the *your_user_name* account then select 'New...' instead. Put 'Path' for the Variable name (without the quotes) and 'Browse Directory...' to set the Variable value to the *links_folder*.
 
 *Warning: do not edit or delete the existing folders in the user's Path or you may break existing software installations. And please do not edit the System PATH variable.*
 
-
+To update alphaMELTS when there is a newer version, simply download and replace the run-alphamelts.command script and alphamelts executable. Alternatively, replace the whole folder and rerun install.command.
 
 When a new release becomes available, simply download the new package and replace the old files. 
 
-**RUNNING alphaMELTS for MATLAB (Windows)**
+**RUNNING alphaMELTS (Windows)**
 
-On *Windows*, just open MATLAB in the normal way; a console for MELTS library messages has been added as part of the alphaMELTS for MATLAB package.
+The easiest way to use alphaMELTS is to open a terminal command line e.g. the 'Command Prompt' in the Windows Terminal. Navigate to where your input files are with `cd` and then type `run-alphamelts.command`, with or without command line switches. Alternatively, you double-clicking the run-alphamelts.command file works well on Windows, but you need to make sure to click the script in the *links_folder* (likely to be '%USERPROFILE%\Documents\bin') and not the one in the folder that you downloaded.
 
-You need to make sure the 'MELTS_Matlab/package' folder (or whatever the folder is called on your system) is in the MATLAB path. There are various ways to do this, including right clicking on the folder and selecting 'Add to Path'. Alterntively, type `addpath('PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER')` substituting the correct path.
-
-
-
-Test your installation by running the [tutorial](https://github.com/magmasource/alphaMELTS/blob/main/examples/app/README.md) using the files in the examples directory.
+Test your installation by typing `run-alphamelts.command -h` for an explanatory list of command line switches. Then run the [tutorial](https://github.com/magmasource/alphaMELTS/blob/main/examples/app/README.md) using the files in the examples directory. Note that the files already have Windows line endings.
 
 ***
 
 ## Installing on Linux
 **SYSTEM REQUIREMENTS**
 
-alphaMELTS for MATLAB requires a C compiler be installed. Most laptop or desktop installations of *Linux* will include a compiler, but the *WSL* installation of Ubuntu does not by default. We recommend you install clang (`sudo apt install clang`) but gcc will work too.
+As of writing, the only requirement is that the version of the Gnu Science Library installed by the system is 2.7, which includes Ubuntu 22.04 LTS and later. alphaMELTS works best with Perl installed, and the install script uses it, but Perl is installed by default on almost all Linux systems. It is easiest to run scripts like install.command and run-alphamelts.command from the a terminal command line but double-clicking is also possible sometimes.
 
-alphaMELTS for MATLAB also uses the [GNU Science Library](https://www.gnu.org/software/gsl/) (GSL). On *Linux* it can be installed via the package manager (e.g. `apt install gsl-bin` on Ubuntu). It can also be downloaded directly but this has not been tested with alphaMELTS for MATLAB.
-
-**Installing and updating alphaMELTS for MATLAB**
+**INSTALLING and UPDATING (Linux)**
 
 Go to Releases, download and expand the appropriate .zip file. This is the equivalent of the 'package' folder that was available on GitLab and the MAGMA Source GitList server previously.
 
-When a new release becomes available, make sure GSL is up to date (`sudo apt update`, then `sudo apt upgrade`). Then simply download the new package and replace the old files.
+Install the alphaMELTS package by double-clicking 'install.command', or use `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in a terminal command line and type `./install.command`. For the WSL you will need to open Ubuntu, se `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in a terminal command line and type `./install.command`. It is easiest to take the default settings. This will make the *links_folder* either '~/bin' if the folder exists due to a previous alphaMELTS installation or in '~/Documents/bin', which is a bit easier to locate in a file manager ('~' is the user's home space).
+
+The 'install.command' script may print a message that you need to set the Path variable, together with brief operating-system-specific instructions on how to do this. *Please do not skip this step!* Most reported problems in running alphaMELTS are because the user has not set the Path. Note that it is the *links_folder* (likely to be '~/bin') that needs to be added to the Path, not the downloaded folder.
+
+If you install something like Anaconda after installing alphaMELTS it can break the alphaMELTS installation. Simply run install.command again to repair it. Likewise, if you move the *download_folder* you will need to rerun install.command.
+
+To update alphaMELTS when there is a newer version, simply download and replace the run-alphamelts.command script and alphamelts executable. Alternatively, replace the whole folder and rerun install.command.
 
 **RUNNING alphaMELTS for MATLAB (Linux)**
 
-On *Linux*, you need to open MATLAB from the command line so that messages from the MELTS library are directed to the terminal command line. You can type probably just type `matlab &`. On the Windows Subsystem for Linux (WSL) you may need to add a link to the executable  `cd /usr/local/bin; sudo ln -sf ../MATLAB/R2021b/bin/matlab` (substitute the MATLAB release that you have, if appropriate).
+The easiest way to use alphaMELTS is to open a terminal command line, navigate to where your input files are with `cd` and then type `run-alphamelts.command`, with or without command line switches. Note that there is no `./` at the start of this command. Alternatively, you double-clicking the run-alphamelts.command file works on some Linux systems, but you need to make sure to click the script in the *links_folder* (likely to be '~/bin') and not the one in the folder that you downloaded.
 
-You need to make sure the 'MELTS_Matlab/package' folder (or whatever the folder is called on your system) is in the MATLAB path. There are various ways to do this, including right clicking on the folder and selecting 'Add to Path'. Alterntively, type `addpath('PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER')` substituting the correct path.
-
-Test your installation by running the [tutorial.m](https://github.com/magmasource/alphaMELTS/blob/main/examples/mat/tutorial.m) file in the examples directory.
+Test your installation by typing `run-alphamelts.command -h` for an explanatory list of command line switches. Then run the [tutorial](https://github.com/magmasource/alphaMELTS/blob/main/examples/app/README.md) using the files in the examples directory. Note that the files have Windows line endings. You can set them to Linux line endings by typing `file-format.command More.melts` (substitute 'More.melts' for the other file names, as needed).
 
 ***
 
@@ -175,7 +176,7 @@ alphaMELTS for MATLAB requires a C compiler be installed. Most laptop or desktop
 
 alphaMELTS for MATLAB also uses the [GNU Science Library](https://www.gnu.org/software/gsl/) (GSL). On *Linux* it can be installed via the package manager (e.g. `apt install gsl-bin` on Ubuntu). It can also be downloaded directly but this has not been tested with alphaMELTS for MATLAB.
 
-**Installing and updating alphaMELTS for MATLAB**
+**INSTALLING and UPDATING**
 
 Go to Releases, download and expand the appropriate .zip file. This is the equivalent of the 'package' folder that was available on GitLab and the MAGMA Source GitList server previously.
 
