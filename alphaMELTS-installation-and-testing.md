@@ -121,7 +121,7 @@ Enter your normal user password if asked. This second command will put the files
 
 Go to Releases, download and expand the appropriate .zip file. This is the equivalent of the 'package' folder that was previously available in the MELTS_Matlab repository on GitLab and the MAGMA Source GitList server.
 
-The first time you try to run alphaMELTS for MATLAB it may fail due to Mac security settings. If you see options like `Move to Trash` and `Cancel` then click Cancel. Go to System Preferences &rarr; Security & Privacy (depending on your macOS version you may need to select the General tab) Select `Allow anyway`, and then try again. The second time you will be asked whether to `Open` or not (either `Move to Trash` or `Cancel), so pick `Open`.
+The first time you try to run alphaMELTS for MATLAB it may fail due to Mac security settings. If you see options like `Move to Trash` and `Cancel` then click Cancel. Go to System Preferences &rarr; Security & Privacy (depending on your macOS version you may need to select the General tab) Select `Allow anyway`, and then try again. The second time you will be asked whether to `Open` or not (either `Move to Trash` or `Cancel`), so pick `Open`.
 
 When a new release becomes available, make sure to update Homebrew (`brew update`, then `brew upgrade`). Then simply download the new package and replace the old files. You will need to bypass the security settings again.
 
@@ -156,7 +156,7 @@ On *Windows*, just open MATLAB in the normal way; a console for MELTS library me
 
 You need to make sure the 'MELTS_Matlab/package' folder (or whatever the folder is called on your system) is in the MATLAB path. There are various ways to do this, including right clicking on the folder and selecting 'Add to Path'. Alterntively, type `addpath('PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER')` substituting the correct path.
 
-On native Windows the user's PATH or 'Path' variable may also need to include 'MELTS_Matlab\package' (or whatever the folder is called), as that is where it will search for the C dynamic library of MELTS functions. This seems to vary with specific Windows updates and MATLAB version so we recommend you try running alphaMELTS for MATLAB first and only set the Path if needed. If you are sure that 'PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER' has been added to the MATLAB path but are getting library not found type errors then try:
+On native Windows the user's 'PATH' or 'Path' variable may also need to include 'MELTS_Matlab\package' (or whatever the folder is called), as that is where it will search for the C dynamic library of MELTS functions. This seems to vary with specific Windows updates and MATLAB version so we recommend you try running alphaMELTS for MATLAB first and only set the Path if needed. If you are sure that 'PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER' has been added to the MATLAB path but are getting library not found type errors then try:
 
 * Open the Settings app and type 'env' in the search bar, located at the top in Windows 10 and to the left in Windows 11. Select 'Edit environment variables for your account'.
 * Select 'Path' then 'Edit...' from the upper box, which should be labeled 'User variables for *your_user_name*'. A new 'Edit environment variable' window should open. Select 'New' and then 'Browse...' to select the 'PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER'.
@@ -207,7 +207,7 @@ alphaMELTS for Python requires a Python 3 environment and your choice of Python 
 
 alphaMELTS for Python requires a C compiler (or at least the C runtime libraries) be installed. If you have Xcode installed, and it is up to date, this will work. If you do not have Xcode you do not need to install it, and you probably don't want to as it is huge(~10 GB)! Instead install just the Command Line Tools, which are < 1 GB; you will get some warnings when you run alphaMELTS for MATLAB, but they are harmless and can be suppressed. To install see [Install Xcode Command Line Tools](https://mac.install.guide/commandlinetools/4.html).
 
-alphaMELTS for Python also uses the [GNU Science Library](https://www.gnu.org/software/gsl/) (GSL). For *Mac* the file is most easily installed via [Homebrew](https://brew.sh/): install Homebrew as directed on the homepage (or see below for M1/M2/M3 chip Macs) and then type `brew install gsl` at the Terminal command line. It can also be downloaded directly but this has not been tested with alphaMELTS for MATLAB.
+alphaMELTS for Python also uses the [GNU Science Library](https://www.gnu.org/software/gsl/) (GSL). For *Mac* the file is most easily installed via [Homebrew](https://brew.sh/): install Homebrew as directed on the homepage (or see below for M1/M2/M3 chip Macs) and then type `brew install gsl` at the Terminal command line. It can also be downloaded directly but this has not been tested with alphaMELTS for Python.
 
 On Apple Silicon, the default install command will install Homebrew to `/opt/Homebrew`. This should work unless you are using a version of Anaconda installed before they offered native Apple Silicon support:
 
@@ -223,13 +223,13 @@ Enter your normal user password if asked. This second command will put the files
 
 Go to Releases, download and expand the appropriate .zip file. This is the equivalent of the 'package' folder that was previously available in the MELTS_Matlab repository on GitLab and the MAGMA Source GitList server.
 
-The first time you try to run alphaMELTS for Python it may fail due to Mac security settings. If you see options like `Move to Trash` and `Cancel` then click Cancel. Go to System Preferences &rarr; Security & Privacy (depending on your macOS version you may need to select the General tab) Select `Allow anyway`, and then try again. The second time you will be asked whether to `Open` or not (either `Move to Trash` or `Cancel), so pick `Open`. 
+The first time you try to run alphaMELTS for Python it may fail due to Mac security settings. If you see options like `Move to Trash` and `Cancel` then click `Cancel`. Go to System Preferences &rarr; Security & Privacy (depending on your macOS version you may need to select the General tab). Select `Allow anyway`, and then try again. The second time you will be asked whether to `Open` or not (either `Move to Trash` or `Cancel`), so pick `Open`. 
 
 When a new release becomes available, make sure to update Homebrew (`brew update`, then `brew upgrade`). Then simply download the new package and replace the old files. You will need to bypass the security settings again.
 
 **RUNNING alphaMELTS for Python (macOS)**
 
-For now, until alphaMELTS for Python is properly packaged (e.g. so that it can be installed via pip or conda), you will need to set the PYTHONPATH environment variables to include the path to MELTS_Matlab/package, or whatever the folder is called on your system. There are various ways to do that. One way is to open Terminal and type `export PATH=$PATH:PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER`. Then open the IDE from the Terminal command line e.g. type `code .` to open VS Code.
+For now, until alphaMELTS for Python is properly packaged (e.g. so that it can be installed via pip or conda), you will need to set the PYTHONPATH environment variables to include the path to 'MELTS_Matlab/package', or whatever the folder is called on your system. There are various ways to do that. One way is to open Terminal and type `export PATH=$PATH:PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER`. Then open the IDE from the Terminal command line e.g. type `code .` to open VS Code.
 
 Test your installation by running the [tutorial.py](https://github.com/magmasource/alphaMELTS/blob/main/examples/py/tutorial.py) file or  [tutorial.ipynb](https://github.com/magmasource/alphaMELTS/blob/main/examples/py/tutorial.ipynb) notebook in the examples directory.
 
@@ -242,7 +242,7 @@ One option is to run alphaMELTS for Python in the Windows Subsystem for Linux, i
 
 alphaMELTS for Python requires a Python 3 environment and your choice of Python IDE (integrated development environment). Beginners might want to install Python from the Windows Store; more experienced users will probably want to create a Python environment, either using pip or conda.  A quick Google search for 'python environments on Windows' brings up multiple guides that can help you pick the set up that works for you. [Anaconda](https://anaconda/com) python is a popular choice on Windows that comes with Spyder and Jupyter. [Visual Studio Code](https://code.visualstudio.com/) can be used to run Python scripts or Jupyter Notebooks and is the most thoroughly tested IDE for alphaMELTS for Python, and [RStudio](https://posit.co/products/open-source/rstudio/) can be used as an IDE for Python and R simultaneously.
 
-alphaMELTS for Python requires a C compiler, or at least the C runtime libraries, be installed. On *Windows*, even if you have not installed a C compiler, it is likely that alphaMELTS for Python will still run because many applications (including most software by Microsoft and Adobe) install copies of the Microsoft Visual C++ Redistributable libraries. If not, and if you do not want to install the full [Visual Studio Community Edition](https://visualstudio.microsoft.com/downloads/), you can get the relevant libraries [here](https://visualstudio.microsoft.com/downloads/); scroll down to "Other Tools and Frameworks" at the bottom of the page. There is also [MinGW-w64](https://mingw-w64.org/), which is available as part of the [MSYS2](https://www.msys2.org/) toolchain or as part of [Rtools](https://cran.r-project.org/bin/windows/Rtools/).
+alphaMELTS for Python requires a C compiler, or at least the C runtime libraries, be installed. On *Windows*, even if you have not installed a C compiler, it is likely that alphaMELTS for Python will still run because many applications (including most software by Microsoft and Adobe) install copies of the Microsoft Visual C++ Redistributable libraries. If not, and if you do not want to install the full [Visual Studio Community Edition](https://visualstudio.microsoft.com/downloads/), you can get the relevant libraries [here](https://visualstudio.microsoft.com/downloads/); scroll down to "Other Tools and Frameworks" at the bottom of the page. There is also the [MinGW-w64](https://mingw-w64.org/) compiler, which is available as part of the [MSYS2](https://www.msys2.org/) toolchain or as part of [Rtools](https://cran.r-project.org/bin/windows/Rtools/).
 
 alphaMELTS for Python also uses the [GNU Science Library](https://www.gnu.org/software/gsl/) (GSL). For *Windows*, this and other .dll pre-requsites are provided.
 
@@ -256,7 +256,7 @@ When a new release becomes available, simply download the new package and replac
 
 For now, until alphaMELTS for Python is properly packaged (e.g. so that it can be installed via pip or conda), you will need to set the PYTHONPATH environment variables to include the path to 'MELTS_Matlab/package', or whatever the folder is called on your system. There are various ways to do that, depending which IDE you are using. One way is to open a terminal program either (a) Windows PowerShell, and type `$env:PYTHONPATH = "PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER"`, or (b) Windows Command Prompt, and type `set PYTHONPATH = "PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER"`. Then open the IDE from the terminal command line e.g. type `code .` to open VS Code.
 
-On native Windows the user's PATH or Path variable may also need to include 'MELTS_Matlab\package' (or whatever the folder is called), as that is where it will search for the C dynamic library of MELTS functions. This seems to vary with specific Windows updates and Python / IDE versions so we recommend you try running alphaMELTS for Python first and only set the Path variable if needed. If you are sure that PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER has been added to the PYTHONPATH but are getting library not found type errors then try:
+On native Windows the user's 'PATH' or 'Path' variable may also need to include 'MELTS_Matlab\package' (or whatever the folder is called), as that is where it will search for the C dynamic library of MELTS functions. This seems to vary with specific Windows updates and Python / IDE versions so we recommend you try running alphaMELTS for Python first and only set the Path variable if needed. If you are sure that PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER has been added to the PYTHONPATH but are getting library not found type errors then try:
 
 * Open the Settings app and type 'env' in the search bar, located at the top in Windows 10 and to the left in Windows 11. Select 'Edit environment variables for your account'.
 * Select 'Path' then `Edit...` from the upper box, which should be labeled 'User variables for *your_user_name*'. A new 'Edit environment variable' window should open. Select `New` and then `Browse...` to select the PATH_TO_THE_MELTS_MATLAB_PACKAGE_FOLDER.
@@ -271,9 +271,9 @@ Test your installation by running the [tutorial.py](https://github.com/magmasour
 ## Installing on Linux
 **SYSTEM REQUIREMENTS**
 
-alphaMELTS for MATLAB requires a C compiler be installed. Most laptop or desktop installations of *Linux* will include a compiler, but the *WSL* installation of Ubuntu does not by default. We recommend you install clang (`sudo apt install clang`) but gcc will work too.
+alphaMELTS for Python requires a C compiler be installed. Most laptop or desktop installations of *Linux* will include a compiler, but the *WSL* installation of Ubuntu does not by default. We recommend you install clang (`sudo apt install clang`) but gcc will work too.
 
-alphaMELTS for MATLAB also uses the [GNU Science Library](https://www.gnu.org/software/gsl/) (GSL). On *Linux* it can be installed via the package manager (e.g. `apt install gsl-bin` on Ubuntu). It can also be downloaded directly but this has not been tested with alphaMELTS for MATLAB.
+alphaMELTS for Python also uses the [GNU Science Library](https://www.gnu.org/software/gsl/) (GSL). On *Linux* it can be installed via the package manager (e.g. `apt install gsl-bin` on Ubuntu). It can also be downloaded directly but this has not been tested with alphaMELTS for Python.
 
 **INSTALLING and UPDATING**
 
