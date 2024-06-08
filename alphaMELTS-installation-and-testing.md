@@ -16,7 +16,7 @@ Go to Releases, download and expand the appropriate .zip file. This is the equiv
 
 Install the alphaMELTS package by double-clicking 'install.command', or use `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in Terminal and type `./install.command`. It is easiest to take the default settings. This will make the *links_folder* either '~/bin' if the folder exists due to a previous alphaMELTS installation or in '~/Documents/bin', which is a bit easier to locate in Finder ('~' is the user's home space).
 
-The 'install.command' script may print a message that you need to set the Path variable, together with brief operating-system-specific instructions on how to do this. *Please do not skip this step!* Most reported problems in running alphaMELTS are because the user has not set the Path. Note that it is the *links_folder* (likely to be '~/bin' or '~/Documents/bin') that needs to be added to the Path, not the downloaded folder.
+The 'install.command' script may print a message that you need to set the Path variable, together with brief operating-system-specific instructions on how to do this. *Please do not skip this step!* Most reported problems in running alphaMELTS are because the user has not set the Path. Note that it is the *links_folder* (likely to be '\~/bin' or '\~/Documents/bin') that needs to be added to the Path, not the downloaded folder.
 
 If you install something like Anaconda after installing alphaMELTS it can break the alphaMELTS installation. Simply run install.command again to repair it. Likewise, if you move the *download_folder* you will need to rerun install.command.
 
