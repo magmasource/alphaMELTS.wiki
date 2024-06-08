@@ -14,7 +14,7 @@ As of writing, the only requirement is that macOS is updated to Monterey or late
 
 Go to Releases, download and expand the appropriate .zip file. This is the equivalent of the 'package' folder that was previously available in the alphaMELTS2 repository on GitLab and the MAGMA Source GitList server.
 
-Install the alphaMELTS package by double-clicking 'install.command', or use `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in Terminal and type `./install.command`. It is easiest to take the default settings. This will make the *links_folder* either '&tilde;/bin' if the folder exists due to a previous alphaMELTS installation or in '&tilde;/Documents/bin', which is a bit easier to locate in Finder ('&tilde;' is the user's home space).
+Install the alphaMELTS package by double-clicking 'install.command', or use `cd` to navigate to the 'alphaMELTS2/package' folder (or whatever it is called on your system) in Terminal and type `./install.command`. It is easiest to take the default settings. This will make the *links_folder* either '&sim;/bin' if the folder exists due to a previous alphaMELTS installation or in '&tilde;/Documents/bin', which is a bit easier to locate in Finder ('&tilde;' is the user's home space).
 
 The 'install.command' script may print a message that you need to set the Path variable, together with brief operating-system-specific instructions on how to do this. *Please do not skip this step!* Most reported problems in running alphaMELTS are because the user has not set the Path. Note that it is the *links_folder* (likely to be '&tilde;/bin' or '&tilde;/Documents/bin') that needs to be added to the Path, not the downloaded folder.
 
